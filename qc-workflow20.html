@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QC Workflow Animation - Dynamic Sampling</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --bg-dark: #001f2d;
+            --item-green: #1a6324;
+            --item-orange: #e67e22;
+            --tote-bg: #89d65b;
+            --label-bg: #92d050;
+            --border-color: #002d40;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: sans-serif;
+        }
+
+        .container {
+            position: relative;
+            width: 1100px;
+            height: 650px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Sampling Area - Dynamic labels appear here */
+        .sampling-area {
+            height: 180px;
+            position: relative;
+            border-bottom: 2px dashed #cbd5e1;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .qc-label {
+            background: var(--label-bg);
+            border: 2px solid var(--border-color);
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 2px;
+            z-index: 10;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            height: fit-content;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Belt Section */
+        .belt-section {
+            position: relative;
+            height: 100px;
+            margin-bottom: 40px;
+        }
+
+        .arrow-body {
+            position: absolute;
+            left: 0;
+            top: 25px;
+            width: 900px;
+            height: 50px;
+            border: 2px solid var(--border-color);
+            background: white;
+            z-index: 2;
+        }
+
+        .arrow-head {
+            position: absolute;
+            left: 900px;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-top: 50px solid transparent;
+            border-bottom: 50px solid transparent;
+            border-left: 60px solid var(--border-color);
+            z-index: 1;
+        }
+
+        /* Items */
+        .item {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            border: 2px solid var(--border-color);
+            z-index: 5;
+            transition: top 0.6s ease-in, left 0.1s linear, transform 0.6s ease;
+        }
+        .item.green { background: var(--item-green); }
+        .item.orange { background: var(--item-orange); }
+
+        /* Totes Logic */
+        .totes-conveyor-mask {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+            position: relative;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 20px;
+        }
+
+        .totes-row {
+            display: flex;
+            gap: 20px;
+            position: absolute;
+            left: 50px;
+            transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tote {
+            min-width: 280px;
+            height: 120px;
+            background-color: var(--tote-bg);
+            border: 3px solid var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 10px;
+            font-weight: bold;
+            color: #064e3b;
+        }
+
+        .tote-grid {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 30px;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 2px;
+            pointer-events: none;
+        }
+
+        .mini-box {
+            background: var(--item-green);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.3s ease;
+        }
+        .mini-box.filled {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* WO Footer */
+        .wo-footer {
+            margin-top: auto;
+            border: 3px solid var(--border-color);
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--border-color);
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="sampling-area" id="sampling-area">
+        <!-- Labels generated dynamically here -->
+    </div>
+
+    <div class="belt-section" id="belt-section">
+        <div class="arrow-body"></div>
+        <div class="arrow-head"></div>
+    </div>
+
+    <div class="totes-conveyor-mask">
+        <div class="totes-row" id="totes-row">
+            <!-- Totes will be generated -->
+        </div>
+    </div>
+
+    <div class="wo-footer">WO001</div>
+</div>
+
+<script>
+    const belt = document.getElementById('belt-section');
+    const totesRow = document.getElementById('totes-row');
+    const samplingArea = document.getElementById('sampling-area');
+    
+    let toteIndex = 0;
+    let itemsInCurrentTote = 0;
+    const itemsPerTote = 12;
+    const toteWidth = 300; 
+    let uniqueIdCounter = 1001;
+    
+    // Initial Totes
+    function createTote(id) {
+        const t = document.createElement('div');
+        t.className = 'tote';
+        t.innerHTML = `Tote-${String(id).padStart(3, '0')}<div class="tote-grid"></div>`;
+        const grid = t.querySelector('.tote-grid');
+        for(let i=0; i<18; i++) {
+            const b = document.createElement('div');
+            b.className = 'mini-box';
+            grid.appendChild(b);
+        }
+        return t;
+    }
+
+    for(let i=3; i>=1; i--) {
+        totesRow.appendChild(createTote(i));
+    }
+
+    function shiftTotes() {
+        toteIndex++;
+        totesRow.style.transform = `translateX(-${toteIndex * toteWidth}px)`;
+        const nextId = 3 + toteIndex;
+        totesRow.appendChild(createTote(nextId));
+    }
+
+    function spawnItem() {
+        // Higher probability for green to show off tote filling, orange for sampling
+        const isOrange = Math.random() > 0.75;
+        const item = document.createElement('div');
+        item.className = `item ${isOrange ? 'orange' : 'green'}`;
+        item.style.left = '-40px';
+        item.style.top = '32px';
+        belt.appendChild(item);
+
+        let pos = -40;
+        const speed = 4;
+        const dropPoint = 850;
+
+        const moveInterval = setInterval(() => {
+            pos += speed;
+            item.style.left = pos + 'px';
+
+            if (!isOrange && pos >= dropPoint) {
+                clearInterval(moveInterval);
+                fallIntoTote(item);
+            }
+
+            if (isOrange && pos >= dropPoint + 40) {
+                clearInterval(moveInterval);
+                generateLabelAndSample(item);
+            }
+        }, 20);
+    }
+
+    function fallIntoTote(item) {
+        item.style.top = '250px';
+        item.style.transform = 'rotate(180deg)';
+        item.style.opacity = '0';
+        
+        setTimeout(() => {
+            const currentTote = totesRow.children[toteIndex + 2]; 
+            if(currentTote) {
+                const boxes = currentTote.querySelectorAll('.mini-box');
+                if(itemsInCurrentTote < boxes.length) {
+                    boxes[itemsInCurrentTote].classList.add('filled');
+                    itemsInCurrentTote++;
+                }
+
+                if(itemsInCurrentTote >= itemsPerTote) {
+                    itemsInCurrentTote = 0;
+                    shiftTotes();
+                }
+            }
+            item.remove();
+        }, 600);
+    }
+
+    function generateLabelAndSample(item) {
+        // 1. Assign unique ID
+        const labelText = `QC-SN-${uniqueIdCounter++}`;
+        
+        // 2. Create the label in sampling area
+        const label = document.createElement('div');
+        label.className = 'qc-label';
+        label.innerText = labelText;
+        samplingArea.appendChild(label);
+
+        // 3. Move item from belt to sampling area
+        const itemStartPos = item.getBoundingClientRect();
+        const areaRect = samplingArea.getBoundingClientRect();
+        
+        item.remove();
+        samplingArea.appendChild(item);
+        
+        // Initial transition position (right side of sampling area)
+        item.style.transition = 'none';
+        item.style.left = '900px';
+        item.style.top = '140px';
+
+        // Wait for next frame to start animation to the label
+        requestAnimationFrame(() => {
+            const labelRect = label.getBoundingClientRect();
+            const relativeLeft = labelRect.left - areaRect.left;
+            const relativeTop = labelRect.top - areaRect.top;
+
+            item.style.transition = 'all 1.2s cubic-bezier(0.19, 1, 0.22, 1)';
+            // Position item behind or next to label
+            item.style.left = (relativeLeft + 5) + 'px';
+            item.style.top = (relativeTop + 5) + 'px';
+            item.style.zIndex = '5';
+            
+            // Highlight label on arrival
+            setTimeout(() => {
+                label.style.backgroundColor = '#fff';
+                label.style.boxShadow = '0 0 10px #92d050';
+                setTimeout(() => {
+                    label.style.backgroundColor = 'var(--label-bg)';
+                    label.style.boxShadow = 'none';
+                }, 500);
+            }, 1200);
+        });
+    }
+
+    // Speed up spawning slightly to see the effect more often
+    setInterval(spawnItem, 1000);
+
+</script>
+</body>
+</html>
