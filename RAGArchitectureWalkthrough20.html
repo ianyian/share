@@ -1,0 +1,298 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  Database, 
+  FileText, 
+  Cpu, 
+  Search, 
+  Layers, 
+  ArrowRight, 
+  RotateCcw,
+  CheckCircle,
+  MessageSquare,
+  Sparkles,
+  Settings,
+  Zap,
+  Play,
+  Pause
+} from 'lucide-react';
+
+const App = () => {
+  const [activeStep, setActiveStep] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(true);
+  
+  // Define the continuous workflow stages
+  const workflow = [
+    {
+      id: "raw",
+      pipeline: "Ingestion",
+      label: "Data Sources",
+      detail: "Gathering PDFs, Docs, and Webpages.",
+      icon: <FileText className="text-blue-500" />,
+      color: "blue"
+    },
+    {
+      id: "clean",
+      pipeline: "Ingestion",
+      label: "Data Cleaning",
+      detail: "Standardizing text & removing noise.",
+      icon: <Settings className="text-blue-400" />,
+      color: "blue"
+    },
+    {
+      id: "chunk",
+      pipeline: "Ingestion",
+      label: "Chunking",
+      detail: "Breaking text into manageable segments.",
+      icon: <Layers className="text-blue-600" />,
+      color: "blue"
+    },
+    {
+      id: "embed-doc",
+      pipeline: "Ingestion",
+      label: "Doc Embedding",
+      detail: "Converting text chunks into vectors.",
+      icon: <Zap className="text-amber-500" />,
+      color: "blue"
+    },
+    {
+      id: "vector-db",
+      pipeline: "Retrieval",
+      label: "Vector Store",
+      detail: "Indexing vectors for fast semantic search.",
+      icon: <Database className="text-emerald-600" />,
+      color: "emerald"
+    },
+    {
+      id: "query",
+      pipeline: "Retrieval",
+      label: "User Query",
+      detail: "Inputting the question or prompt.",
+      icon: <MessageSquare className="text-emerald-400" />,
+      color: "emerald"
+    },
+    {
+      id: "embed-q",
+      pipeline: "Retrieval",
+      label: "Query Vector",
+      detail: "Transforming query into vector space.",
+      icon: <Zap className="text-amber-500" />,
+      color: "emerald"
+    },
+    {
+      id: "search",
+      pipeline: "Retrieval",
+      label: "Similarity Search",
+      detail: "Finding top matching context chunks.",
+      icon: <Search className="text-emerald-500" />,
+      color: "emerald"
+    },
+    {
+      id: "augment",
+      pipeline: "Generation",
+      label: "Augmentation",
+      detail: "Wrapping query with retrieved context.",
+      icon: <Layers className="text-purple-400" />,
+      color: "purple"
+    },
+    {
+      id: "llm",
+      pipeline: "Generation",
+      label: "LLM Inference",
+      detail: "Reasoning over the provided data.",
+      icon: <Cpu className="text-purple-600" />,
+      color: "purple"
+    },
+    {
+      id: "output",
+      pipeline: "Generation",
+      label: "Final Answer",
+      detail: "Generating the grounded response.",
+      icon: <Sparkles className="text-purple-500" />,
+      color: "purple"
+    }
+  ];
+
+  // Auto-run logic
+  useEffect(() => {
+    let interval;
+    if (isPlaying) {
+      interval = setInterval(() => {
+        setActiveStep((prev) => (prev + 1) % workflow.length);
+      }, 3000);
+    }
+    return () => clearInterval(interval);
+  }, [isPlaying, workflow.length]);
+
+  const getColorClass = (color, type) => {
+    const classes = {
+      blue: { bg: 'bg-blue-500', text: 'text-blue-600', border: 'border-blue-200', light: 'bg-blue-50' },
+      emerald: { bg: 'bg-emerald-500', text: 'text-emerald-600', border: 'border-emerald-200', light: 'bg-emerald-50' },
+      purple: { bg: 'bg-purple-500', text: 'text-purple-600', border: 'border-purple-200', light: 'bg-purple-50' }
+    };
+    return classes[color][type];
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 p-4 md:p-8 font-sans text-slate-900">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <header className="mb-8 flex flex-col md:flex-row justify-between items-end gap-4">
+          <div>
+            <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+              RAG <span className="text-blue-600">Production Workflow</span>
+            </h1>
+            <p className="text-slate-500">A continuous visualization of Retrieval-Augmented Generation</p>
+          </div>
+          
+          <div className="flex gap-2">
+            <button 
+              onClick={() => setIsPlaying(!isPlaying)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl font-bold transition-all shadow-sm ${isPlaying ? 'bg-amber-100 text-amber-700' : 'bg-blue-600 text-white'}`}
+            >
+              {isPlaying ? <><Pause size={18} /> Pause Workflow</> : <><Play size={18} /> Resume Workflow</>}
+            </button>
+            <button 
+              onClick={() => setActiveStep(0)}
+              className="p-2 bg-white border border-slate-200 rounded-xl hover:bg-slate-50"
+            >
+              <RotateCcw size={20} className="text-slate-600" />
+            </button>
+          </div>
+        </header>
+
+        {/* The Production Belt */}
+        <div className="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden mb-8">
+          
+          {/* Active Step Panel */}
+          <div className="p-8 border-b border-slate-50 bg-slate-50/30">
+            <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
+              <div className={`w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-500 ${getColorClass(workflow[activeStep].color, 'bg')} text-white scale-110`}>
+                {React.cloneElement(workflow[activeStep].icon, { size: 40, className: "text-white" })}
+              </div>
+              <div className="flex-1">
+                <span className={`text-xs font-bold uppercase tracking-wider px-2 py-1 rounded ${getColorClass(workflow[activeStep].color, 'light')} ${getColorClass(workflow[activeStep].color, 'text')}`}>
+                  {workflow[activeStep].pipeline} Pipeline
+                </span>
+                <h2 className="text-3xl font-black mt-2 text-slate-800">{workflow[activeStep].label}</h2>
+                <p className="text-lg text-slate-500">{workflow[activeStep].detail}</p>
+              </div>
+              <div className="hidden lg:block w-48">
+                <div className="text-xs font-mono text-slate-400 bg-white p-3 rounded-lg border border-slate-100 italic">
+                  Status: {isPlaying ? 'Processing...' : 'Paused'}
+                  <div className="mt-2 h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className={`h-full animate-pulse-width ${getColorClass(workflow[activeStep].color, 'bg')}`}></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Continuous Map */}
+          <div className="p-4 md:p-8 overflow-x-auto">
+            <div className="min-w-[1200px] py-10 relative">
+              
+              {/* Connecting Pipe */}
+              <div className="absolute top-[50%] left-0 w-full h-2 bg-slate-100 -translate-y-1/2 rounded-full"></div>
+              
+              {/* Animation Pulse along the pipe */}
+              <div 
+                className={`absolute top-[50%] h-4 w-4 rounded-full -translate-y-1/2 blur-sm transition-all duration-1000 ${getColorClass(workflow[activeStep].color, 'bg')}`}
+                style={{ 
+                    left: `${(activeStep / (workflow.length - 1)) * 100}%`,
+                    boxShadow: `0 0 20px 5px currentColor`
+                }}
+              ></div>
+
+              <div className="flex justify-between items-center relative">
+                {workflow.map((item, index) => (
+                  <div 
+                    key={item.id}
+                    onClick={() => setActiveStep(index)}
+                    className="flex flex-col items-center cursor-pointer group"
+                    style={{ width: `${100 / workflow.length}%` }}
+                  >
+                    <div className={`
+                      z-10 w-12 h-12 rounded-full flex items-center justify-center transition-all duration-500 border-4
+                      ${activeStep === index 
+                        ? `${getColorClass(item.color, 'bg')} border-white ring-4 ring-slate-100 scale-125` 
+                        : activeStep > index 
+                          ? `${getColorClass(item.color, 'bg')} opacity-40 border-transparent` 
+                          : 'bg-white border-slate-200 opacity-60'
+                      }
+                    `}>
+                      {React.cloneElement(item.icon, { 
+                        size: 20, 
+                        className: activeStep === index ? "text-white" : getColorClass(item.color, 'text')
+                      })}
+                    </div>
+                    
+                    <div className={`
+                      mt-4 text-[10px] font-bold text-center px-1 uppercase tracking-tighter transition-all
+                      ${activeStep === index ? getColorClass(item.color, 'text') : 'text-slate-400'}
+                    `}>
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Explanation Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {['Ingestion', 'Retrieval', 'Generation'].map((type) => {
+            const color = type === 'Ingestion' ? 'blue' : type === 'Retrieval' ? 'emerald' : 'purple';
+            const isActive = workflow[activeStep].pipeline === type;
+            
+            return (
+              <div key={type} className={`p-6 rounded-3xl border-2 transition-all ${isActive ? `${getColorClass(color, 'border')} bg-white shadow-md` : 'border-transparent bg-slate-100/50 opacity-60'}`}>
+                <h3 className={`font-bold flex items-center gap-2 mb-3 ${getColorClass(color, 'text')}`}>
+                  <div className={`w-2 h-2 rounded-full ${getColorClass(color, 'bg')}`}></div>
+                  {type} Phase
+                </h3>
+                <ul className="space-y-3">
+                  {workflow.filter(w => w.pipeline === type).map(w => (
+                    <li key={w.id} className={`flex items-start gap-2 text-sm ${workflow[activeStep].id === w.id ? 'font-bold text-slate-800' : 'text-slate-500'}`}>
+                      <div className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${workflow[activeStep].id === w.id ? getColorClass(color, 'bg') : 'bg-slate-300'}`}></div>
+                      <div>
+                        <span className="block">{w.label}</span>
+                        {workflow[activeStep].id === w.id && <span className="text-[11px] font-normal leading-tight block mt-0.5">{w.detail}</span>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes pulse-width {
+          0%, 100% { width: 30%; opacity: 0.5; }
+          50% { width: 90%; opacity: 1; }
+        }
+        .animate-pulse-width {
+          animation: pulse-width 2s ease-in-out infinite;
+        }
+        ::-webkit-scrollbar {
+          height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+          background: #f1f1f1;
+          border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+          background: #94a3b8;
+        }
+      `}} />
+    </div>
+  );
+};
+
+export default App;
