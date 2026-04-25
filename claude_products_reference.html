@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Claude Products Reference — April 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f4f0;
+    color: #1a1a1a;
+    padding: 40px 24px;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  header {
+    margin-bottom: 36px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 20px;
+  }
+
+  header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: #1a1a1a;
+  }
+
+  header p {
+    font-size: 13px;
+    color: #666;
+    margin-top: 6px;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #444;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .section-block { margin-bottom: 32px; }
+
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 10px;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+  }
+
+  thead tr {
+    background: #1a1a1a;
+    color: #fff;
+  }
+
+  thead th {
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #fafafa; }
+
+  td {
+    padding: 10px 12px;
+    vertical-align: top;
+    line-height: 1.45;
+    color: #222;
+  }
+
+  .prod-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: #111;
+    white-space: nowrap;
+  }
+
+  .prod-sub {
+    font-size: 11px;
+    color: #888;
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .cat-chat    { background: #dbeafe; color: #1e40af; }
+  .cat-agent   { background: #d1fae5; color: #065f46; }
+  .cat-design  { background: #ede9fe; color: #4c1d95; }
+  .cat-ext     { background: #fef3c7; color: #78350f; }
+  .cat-ide     { background: #fee2e2; color: #7f1d1d; }
+  .cat-dev     { background: #f0f9ff; color: #0c4a6e; border: 1px solid #bae6fd; }
+
+  .plan-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 1px 0;
+    font-weight: 500;
+  }
+
+  .plan-free  { background: #f3f4f6; color: #374151; }
+  .plan-pro   { background: #dbeafe; color: #1e3a5f; }
+  .plan-max   { background: #ede9fe; color: #3b0764; }
+  .plan-team  { background: #d1fae5; color: #064e3b; }
+  .plan-ent   { background: #fef3c7; color: #713f12; }
+  .plan-pay   { background: #fee2e2; color: #7f1d1d; }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    background: #f3f4f6;
+    color: #555;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin: 1px 2px 1px 0;
+  }
+
+  .new-badge {
+    display: inline-block;
+    font-size: 9px;
+    background: #ef4444;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .preview-badge {
+    display: inline-block;
+    font-size: 9px;
+    background: #f59e0b;
+    color: #fff;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+
+  .col-prod { width: 14%; }
+  .col-cat  { width: 9%; }
+  .col-for  { width: 16%; }
+  .col-how  { width: 16%; }
+  .col-feat { width: 30%; }
+  .col-code { width: 6%; }
+  .col-plan { width: 9%; }
+
+  footer {
+    margin-top: 36px;
+    padding-top: 16px;
+    border-top: 1px solid #ddd;
+    font-size: 11px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+    padding-left: 4px;
+    font-style: italic;
+  }
+
+  @media print {
+    body { background: #fff; padding: 20px; }
+    .section-block { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Complete Claude Products Reference</h1>
+    <p>All products, tools, and integrations across the Anthropic / Claude ecosystem &nbsp;·&nbsp; Last updated April 2026</p>
+  </header>
+
+  <div class="legend">
+    <span class="legend-item"><span class="dot" style="background:#3b82f6"></span> Chat interfaces</span>
+    <span class="legend-item"><span class="dot" style="background:#10b981"></span> Agentic / autonomous tools</span>
+    <span class="legend-item"><span class="dot" style="background:#7c3aed"></span> Design</span>
+    <span class="legend-item"><span class="dot" style="background:#f59e0b"></span> Office & browser extensions</span>
+    <span class="legend-item"><span class="dot" style="background:#ef4444"></span> IDE integrations</span>
+    <span class="legend-item"><span class="dot" style="background:#0ea5e9"></span> Developer platform</span>
+    <span style="font-size:11px;color:#888;margin-left:8px;">
+      <span class="new-badge">NEW</span> = launched Apr 2026 &nbsp;
+      <span class="preview-badge">PREVIEW</span> = research/beta preview
+    </span>
+  </div>
+
+  <!-- CHAT INTERFACES -->
+  <div class="section-block">
+    <div class="section-title">Chat interfaces — for everyone</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-prod">Product</th>
+          <th class="col-cat">Category</th>
+          <th class="col-for">Best For</th>
+          <th class="col-how">How to Access</th>
+          <th class="col-feat">Key Features</th>
+          <th class="col-code">Needs Code?</th>
+          <th class="col-plan">Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod-name">claude.ai</div><div class="prod-sub">claude.ai</div></td>
+          <td><span class="badge cat-chat">Chat</span></td>
+          <td>Everyday chat, writing, research, general use</td>
+          <td>Browser — any device</td>
+          <td>
+            <span class="tag">Chat & Projects</span>
+            <span class="tag">File upload</span>
+            <span class="tag">Memory</span>
+            <span class="tag">Remote connectors</span>
+            <span class="tag">Web search</span>
+            <span class="tag">Code execution</span>
+            <span class="tag">Claude Design tab</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-free">Free</span>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude Desktop</div><div class="prod-sub">claude.com/download</div></td>
+          <td><span class="badge cat-chat">Chat</span></td>
+          <td>Power users needing local file & system access</td>
+          <td>Download app — Mac / Windows</td>
+          <td>
+            <span class="tag">All claude.ai features</span>
+            <span class="tag">Local file system</span>
+            <span class="tag">Desktop extensions (MCP)</span>
+            <span class="tag">Clipboard access</span>
+            <span class="tag">Hosts Cowork + Code tabs</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-free">Free</span>
+            <span class="plan-badge plan-pro">Pro+</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude Mobile</div><div class="prod-sub">iOS / Android</div></td>
+          <td><span class="badge cat-chat">Chat</span></td>
+          <td>On-the-go chat; remote task dispatch to desktop</td>
+          <td>App Store / Google Play</td>
+          <td>
+            <span class="tag">Full chat on mobile</span>
+            <span class="tag">Dispatch tasks to Cowork</span>
+            <span class="tag">Remote Control to Code CLI</span>
+            <span class="tag">Device apps (Maps, iMessage)</span>
+            <span class="tag">Camera & voice input</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-free">Free</span>
+            <span class="plan-badge plan-pro">Pro+</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- AGENTIC TOOLS -->
+  <div class="section-block">
+    <div class="section-title">Agentic / autonomous tools — multi-step task execution</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-prod">Product</th>
+          <th class="col-cat">Category</th>
+          <th class="col-for">Best For</th>
+          <th class="col-how">How to Access</th>
+          <th class="col-feat">Key Features</th>
+          <th class="col-code">Needs Code?</th>
+          <th class="col-plan">Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod-name">Claude Cowork</div><div class="prod-sub">Desktop → Cowork tab</div></td>
+          <td><span class="badge cat-agent">Agentic</span></td>
+          <td>Non-coders: file org, reports, research synthesis</td>
+          <td>Inside Claude Desktop (Cowork tab)</td>
+          <td>
+            <span class="tag">Read/write local files</span>
+            <span class="tag">Parallel sub-agents</span>
+            <span class="tag">Scheduled tasks</span>
+            <span class="tag">Browser via Chrome</span>
+            <span class="tag">Outputs Excel/PPT/Word</span>
+            <span class="tag">No terminal required</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude Dispatch<span class="preview-badge">PREVIEW</span></div><div class="prod-sub">Feature inside Cowork</div></td>
+          <td><span class="badge cat-agent">Agentic</span></td>
+          <td>Controlling Cowork remotely from your phone</td>
+          <td>Persistent thread in Cowork (scan QR code in mobile app)</td>
+          <td>
+            <span class="tag">Phone → desktop remote control</span>
+            <span class="tag">Persistent task thread</span>
+            <span class="tag">Fire tasks while away</span>
+            <span class="tag">Push notifications on finish</span>
+            <span class="tag">Works with Computer Use</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude Code CLI</div><div class="prod-sub">npm install -g</div></td>
+          <td><span class="badge cat-agent">Agentic</span></td>
+          <td>Developers: coding, terminal tasks, git workflows</td>
+          <td>Install via npm; run in any terminal</td>
+          <td>
+            <span class="tag">Reads/writes code files</span>
+            <span class="tag">Runs tests & git ops</span>
+            <span class="tag">Full filesystem access</span>
+            <span class="tag">MCP servers support</span>
+            <span class="tag">Remote cloud sessions</span>
+            <span class="tag">/loop & routines</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude Code Desktop</div><div class="prod-sub">Desktop → Code tab</div></td>
+          <td><span class="badge cat-agent">Agentic</span></td>
+          <td>Developers who prefer a visual GUI over terminal</td>
+          <td>Inside Claude Desktop (Code tab)</td>
+          <td>
+            <span class="tag">Parallel sessions</span>
+            <span class="tag">Drag-and-drop layout</span>
+            <span class="tag">File editor + diff viewer</span>
+            <span class="tag">Remote cloud sessions</span>
+            <span class="tag">Routines (auto PR/CI)</span>
+            <span class="tag">GitHub integration</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DESIGN -->
+  <div class="section-block">
+    <div class="section-title">Design — visual creation</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-prod">Product</th>
+          <th class="col-cat">Category</th>
+          <th class="col-for">Best For</th>
+          <th class="col-how">How to Access</th>
+          <th class="col-feat">Key Features</th>
+          <th class="col-code">Needs Code?</th>
+          <th class="col-plan">Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod-name">Claude Design<span class="new-badge">NEW</span><span class="preview-badge">PREVIEW</span></div><div class="prod-sub">claude.ai → Design tab</div></td>
+          <td><span class="badge cat-design">Design</span></td>
+          <td>Founders, PMs, marketers: prototypes, decks, one-pagers without design skills</td>
+          <td>Design tab in claude.ai (side nav)</td>
+          <td>
+            <span class="tag">Chat + canvas interface</span>
+            <span class="tag">Interactive prototypes</span>
+            <span class="tag">Reads your design system</span>
+            <span class="tag">Inline comment editing</span>
+            <span class="tag">Export: Canva / PDF / PPTX / HTML</span>
+            <span class="tag">Handoff to Claude Code</span>
+            <span class="tag">Powered by Opus 4.7</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OFFICE & BROWSER EXTENSIONS -->
+  <div class="section-block">
+    <div class="section-title">Office & browser extensions — Claude inside your everyday tools</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-prod">Product</th>
+          <th class="col-cat">Category</th>
+          <th class="col-for">Best For</th>
+          <th class="col-how">How to Access</th>
+          <th class="col-feat">Key Features</th>
+          <th class="col-code">Needs Code?</th>
+          <th class="col-plan">Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod-name">Claude in Chrome</div><div class="prod-sub">Browser extension</div></td>
+          <td><span class="badge cat-ext">Extension</span></td>
+          <td>Web browsing, research, form filling automation</td>
+          <td>Enable as connector inside Claude Desktop</td>
+          <td>
+            <span class="tag">Navigate & click on web</span>
+            <span class="tag">Fill forms</span>
+            <span class="tag">Extract page content</span>
+            <span class="tag">Powers Cowork web research</span>
+            <span class="tag">Scheduled web tasks</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude for Excel</div><div class="prod-sub">MS Office add-in</div></td>
+          <td><span class="badge cat-ext">Add-in</span></td>
+          <td>Spreadsheet analysis, formula editing, pivot tables</td>
+          <td>Microsoft Marketplace → Excel sidebar</td>
+          <td>
+            <span class="tag">Reads full workbook</span>
+            <span class="tag">Edits formulas & pivots</span>
+            <span class="tag">Creates charts</span>
+            <span class="tag">Shared context w/ PPT & Word</span>
+            <span class="tag">Ctrl+Alt+C shortcut</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude for PowerPoint</div><div class="prod-sub">MS Office add-in</div></td>
+          <td><span class="badge cat-ext">Add-in</span></td>
+          <td>Slide creation using your own brand templates</td>
+          <td>Microsoft Marketplace → PowerPoint sidebar</td>
+          <td>
+            <span class="tag">Respects slide master & brand</span>
+            <span class="tag">Generates on-brand slides</span>
+            <span class="tag">Shared context w/ Excel & Word</span>
+            <span class="tag">Charts & data analysis</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude for Word<span class="new-badge">NEW</span></div><div class="prod-sub">MS Office add-in</div></td>
+          <td><span class="badge cat-ext">Add-in</span></td>
+          <td>Document writing, editing with native Word features</td>
+          <td>Microsoft Marketplace → Word sidebar</td>
+          <td>
+            <span class="tag">Native tracked changes</span>
+            <span class="tag">Shared context w/ Excel & PPT</span>
+            <span class="tag">Full Office suite coverage</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude for Slack</div><div class="prod-sub">Slack integration</div></td>
+          <td><span class="badge cat-ext">Integration</span></td>
+          <td>AI help inside your Slack workspace</td>
+          <td>Slack App Directory</td>
+          <td>
+            <span class="tag">Ask questions in Slack</span>
+            <span class="tag">Summarize threads</span>
+            <span class="tag">Draft messages</span>
+            <span class="tag">No app switching</span>
+          </td>
+          <td>No</td>
+          <td>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- IDE INTEGRATIONS -->
+  <div class="section-block">
+    <div class="section-title">IDE integrations — Claude Code inside your code editor</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-prod">Product</th>
+          <th class="col-cat">Category</th>
+          <th class="col-for">Best For</th>
+          <th class="col-how">How to Access</th>
+          <th class="col-feat">Key Features</th>
+          <th class="col-code">Needs Code?</th>
+          <th class="col-plan">Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod-name">Claude Code for VS Code</div><div class="prod-sub">VS Marketplace</div></td>
+          <td><span class="badge cat-ide">IDE</span></td>
+          <td>Developers using VS Code, Cursor, or Windsurf</td>
+          <td>Visual Studio Marketplace → install extension</td>
+          <td>
+            <span class="tag">Native inline diffs</span>
+            <span class="tag">@-mention files/symbols</span>
+            <span class="tag">Plan mode review</span>
+            <span class="tag">Cmd+Esc shortcut</span>
+            <span class="tag">Auto-shares diagnostics</span>
+            <span class="tag">Requires Claude Code CLI</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude Code for JetBrains</div><div class="prod-sub">JetBrains Marketplace</div></td>
+          <td><span class="badge cat-ide">IDE</span></td>
+          <td>Developers using IntelliJ, PyCharm, WebStorm, GoLand</td>
+          <td>JetBrains Marketplace → install plugin</td>
+          <td>
+            <span class="tag">IDE-native diff viewer</span>
+            <span class="tag">Context & file sharing</span>
+            <span class="tag">Terminal-wrapper behaviour</span>
+            <span class="tag">Supports full JetBrains family</span>
+            <span class="tag">Requires Claude Code CLI</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pro">Pro</span>
+            <span class="plan-badge plan-max">Max</span>
+            <span class="plan-badge plan-team">Team</span>
+            <span class="plan-badge plan-ent">Enterprise</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DEVELOPER PLATFORM -->
+  <div class="section-block">
+    <div class="section-title">Developer platform — build your own products with Claude</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="col-prod">Product</th>
+          <th class="col-cat">Category</th>
+          <th class="col-for">Best For</th>
+          <th class="col-how">How to Access</th>
+          <th class="col-feat">Key Features</th>
+          <th class="col-code">Needs Code?</th>
+          <th class="col-plan">Plan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="prod-name">API Console</div><div class="prod-sub">platform.claude.ai</div></td>
+          <td><span class="badge cat-dev">Developer</span></td>
+          <td>Developers managing API keys, billing, prompt testing</td>
+          <td>platform.claude.ai (browser)</td>
+          <td>
+            <span class="tag">API key management</span>
+            <span class="tag">Workbench (prompt tester)</span>
+            <span class="tag">Usage & billing dashboard</span>
+            <span class="tag">Team management</span>
+            <span class="tag">Rate limits & tiers</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pay">Pay-per-token</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Claude API</div><div class="prod-sub">api.anthropic.com</div></td>
+          <td><span class="badge cat-dev">Developer</span></td>
+          <td>Integrating Claude into apps, products, pipelines</td>
+          <td>REST API via SDK (Python / TypeScript / etc.)</td>
+          <td>
+            <span class="tag">Messages API</span>
+            <span class="tag">Tool use / function calling</span>
+            <span class="tag">Streaming</span>
+            <span class="tag">Vision & file upload</span>
+            <span class="tag">Prompt caching</span>
+            <span class="tag">Batch API (50% discount)</span>
+            <span class="tag">Web search tool</span>
+            <span class="tag">Structured outputs</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pay">Pay-per-token</span>
+          </td>
+        </tr>
+        <tr>
+          <td><div class="prod-name">Managed Agents<span class="new-badge">NEW</span></div><div class="prod-sub">platform.claude.ai</div></td>
+          <td><span class="badge cat-dev">Developer</span></td>
+          <td>Deploying long-running cloud-hosted AI agents at scale</td>
+          <td>API via platform.claude.ai console</td>
+          <td>
+            <span class="tag">Sessions API</span>
+            <span class="tag">Durable state / event history</span>
+            <span class="tag">Cloud containers</span>
+            <span class="tag">Agents API</span>
+            <span class="tag">Environments API</span>
+            <span class="tag">No local machine needed</span>
+          </td>
+          <td>Yes</td>
+          <td>
+            <span class="plan-badge plan-pay">Pay-per-token</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">* Claude API is also available via AWS Bedrock, Google Cloud Vertex AI, and Microsoft Azure Foundry for enterprise cloud deployments.</p>
+  </div>
+
+  <footer>
+    <span>anthropic.com &nbsp;·&nbsp; claude.ai &nbsp;·&nbsp; platform.claude.ai &nbsp;·&nbsp; code.claude.com</span>
+    <span>Last updated: April 2026 &nbsp;·&nbsp; Some products are in research preview and subject to change</span>
+  </footer>
+
+</div>
+</body>
+</html>
